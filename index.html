@@ -1,1 +1,703 @@
 <p>私のHPです</p>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="非エンジニア向け｜やまぐちDX推進拠点 Y-BASE をやさしく紹介する1ページサイト" />
+  <title>非エンジニア向け｜やまぐちDX推進拠点 Y-BASE かんたんガイド</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1733;
+      --muted:#a9b2d1;
+      --text:#eef1ff;
+      --accent:#7c5cff;
+      --accent2:#3dd6c4;
+      --border:rgba(255,255,255,.10);
+      --shadow:0 14px 40px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 420px at 12% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(1000px 420px at 85% 18%, rgba(61,214,196,.18), transparent 60%),
+        linear-gradient(180deg, #070a14 0%, var(--bg) 60%, #070a14 100%);
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,10,20,.55);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background:
+        linear-gradient(135deg, rgba(124,92,255,.95), rgba(61,214,196,.85));
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+    }
+    .brand b{letter-spacing:.2px}
+    .links{
+      display:flex; gap:12px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .links a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      transition: .15s ease;
+    }
+    .links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .menu-btn{
+      display:none;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+    .hero{
+      padding:44px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 240px at 20% 10%, rgba(124,92,255,.18), transparent 55%),
+                  radial-gradient(560px 240px at 85% 35%, rgba(61,214,196,.14), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-card > *{position:relative}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .lead{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.75;
+      font-size: 15px;
+    }
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center; justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      transition:.15s ease;
+      min-width: 160px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn.primary{
+      border-color: rgba(124,92,255,.45);
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.62))}
+    .side-card{
+      background: rgba(15,23,51,.75);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    .side-card h3{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .checklist{
+      list-style:none; padding:0; margin:0;
+      display:grid; gap:10px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .checklist li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 10px;
+      border-radius:14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .dot{
+      flex:0 0 10px;
+      width:10px; height:10px; border-radius:999px;
+      margin-top:5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    section{padding:22px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px;
+      margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 6;
+      background: rgba(15,23,51,.75);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.22);
+      min-height: 120px;
+    }
+    .card h3{margin:2px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px; line-height:1.7}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      color: rgba(238,241,255,.85);
+      background: rgba(124,92,255,.18);
+      border:1px solid rgba(124,92,255,.22);
+      padding:6px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+    }
+    .steps{
+      display:grid;
+      gap:12px;
+    }
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .num{
+      width:32px; height:32px; border-radius:12px;
+      display:grid; place-items:center;
+      font-weight:700;
+      background: rgba(61,214,196,.14);
+      border:1px solid rgba(61,214,196,.22);
+      color: rgba(238,241,255,.95);
+      flex:0 0 32px;
+    }
+    .step b{display:block; margin-bottom:2px}
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    details{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:650;
+      outline:none;
+    }
+    details p{margin:10px 0 0; color:var(--muted); line-height:1.7; font-size:14px}
+    .footer{
+      padding:24px 0 42px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height:1.7;
+      border-top:1px solid var(--border);
+      margin-top:20px;
+    }
+    .small-links{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .small-links a{
+      color: var(--muted);
+      text-decoration:none;
+      padding:6px 10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .small-links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .callout{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(124,92,255,.22);
+      background: rgba(124,92,255,.10);
+      color: rgba(238,241,255,.92);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    /* responsive */
+    @media (max-width: 880px){
+      .hero-grid{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .card{grid-column: span 12}
+      .menu-btn{display:inline-flex}
+      .links{
+        display:none;
+        width:100%;
+        padding:10px 0 2px;
+        border-top:1px solid var(--border);
+      }
+      .links.open{display:flex}
+      .nav-inner{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ナビ -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"></span>
+          <b>Y-BASE かんたんガイド</b>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+          ☰ メニュー
+        </button>
+
+        <nav class="links" id="navLinks">
+          <a href="#about">Y-BASEって？</a>
+          <a href="#can">できること</a>
+          <a href="#how">使い方</a>
+          <a href="#space">施設</a>
+          <a href="#branch">ブランチ</a>
+          <a href="#faq">FAQ</a>
+          <a href="#official">公式リンク</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <main id="top" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="badge">非エンジニア向け・1ページで分かる</span>
+          <h1>「DXって何から？」を、<br/>まず<strong>見て・聞いて・試す</strong>場所。</h1>
+          <p class="lead">
+            やまぐちDX推進拠点 <strong>Y-BASE</strong> は、
+            「デジタル技術がよく分からない」「相談相手がいない」「試す場がない」「学ぶ機会がない」
+            ——そんな人のための拠点です。<br/>
+            いきなり難しいことをしなくても大丈夫。まずは“見学”からでOK。
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#how">はじめての使い方</a>
+            <a class="btn" href="#official">公式サイトを見る</a>
+          </div>
+
+          <div style="margin-top:16px" class="callout">
+            <strong>ポイント：</strong>
+            Y-BASEの利用は<strong>事前予約</strong>が前提。相談・見学は来場だけでなく、<strong>オンライン</strong>でも案内されています。
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h3>こんな人に向いてます</h3>
+          <ul class="checklist">
+            <li><span class="dot" aria-hidden="true"></span><span>「DX」「生成AI」って言葉は聞くけど、正直ピンと来ない</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>紙・Excel・手作業が多くて、改善したい気持ちはある</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>デジタルに詳しい人が職場にいなくて、相談が進まない</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>いきなり導入は怖いので、まずはデモや事例でイメージを掴みたい</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- イントロ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Y-BASEって、結局なに？</h2>
+        <p>「分からない」を前提に設計されているのが安心ポイント。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <div class="pill">やまぐちDX推進拠点</div>
+          <h3>“相談→体験→実証→学び”を、ひとつの場所で。</h3>
+          <p>
+            山口県が設置するDX推進拠点として、2021年11月1日に開設されています。<br/>
+            ここでは、最新技術のデモ体験、DX相談・技術支援、データ活用の実証、イベント・勉強会などが提供されています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- できること -->
+  <section id="can">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Y-BASEでできること（非エンジニア向けに噛み砕く）</h2>
+        <p>「まず何をしたら…」の迷子を減らす4つ。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="pill">① 体験</div>
+          <h3>デモ展示で、AIや5Gなどを“触って理解”</h3>
+          <p>
+            文章だけだと分からない最新技術も、体験すると一気にイメージが湧きます。
+            「これ、うちの仕事にも使える？」を考える入口に。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="pill">② 相談</div>
+          <h3>「何から？」の相談→DX実現まで伴走</h3>
+          <p>
+            「デジタルを活用したいけど、どうすれば…」という相談から、
+            専門スタッフがサポート。オンライン（Web会議）での支援も案内されています。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="pill">③ 実証</div>
+          <h3>ICT環境で、データ分析・実験まで進められる</h3>
+          <p>
+            クラウドのICT環境（例：Y-Cloud）やデータプラットフォームを活用し、
+            課題解決に向けた分析や実証実験ができる、とされています。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="pill">④ 学び</div>
+          <h3>セミナー・ワークショップで学び、仲間と出会う</h3>
+          <p>
+            DX推進のためのイベントを随時開催。
+            官民連携コミュニティ「デジテック for YAMAGUCHI」の活動拠点として交流の場にも。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使い方 -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>はじめての使い方（3分で分かる）</h2>
+        <p>「見学・相談」と「イベント参加」で流れが少し違います。</p>
+      </div>
+
+      <div class="split">
+        <div class="side-card">
+          <h3>見学・DX相談（技術サポート）</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <b>Webで申し込み（相談／見学）</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  まずは公式の予約ページから申し込みます。
+                </span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <b>メールで連絡が届く</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  予約後、Y-BASEからメール連絡。変更は電話・メール、キャンセルは案内URLから。
+                </span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <b>当日：来場 or オンライン</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  来場の場合は「NPYビル10階」と案内されています。オンラインの場合は接続先が届きます。
+                </span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div>
+                <b>見学／相談スタート</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  初めての「DXコンサル・技術サポート」は、見学と同様の内容になる旨が記載されています。
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>イベント参加</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <b>イベント一覧から選んで予約</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  イベント管理は TECH PLAY を利用、と案内されています（会員登録が必要）。
+                </span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <b>確認メールが届く</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  申し込み後はイベント管理システムからメールが送信されます。
+                </span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <b>当日参加（現地 or オンライン）</b>
+                <span style="color:var(--muted);font-size:14px;line-height:1.65">
+                  メール記載の場所・方法で参加。オンラインなら「イベントを視聴する」等の案内に従います。
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="callout">
+            <strong>注意：</strong>公式に「本施設のご利用には事前予約が必要」と明記されています。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 施設 -->
+  <section id="space">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>施設のイメージ（“何がある？”を先に知る）</h2>
+        <p>見るだけで「自分の用事があるか」判断しやすく。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="pill">CONSULTING ROOM</div>
+          <h3>DXコンサル・技術サポートの会議室</h3>
+          <p>
+            専門スタッフが支援を行うスペース。Web会議を活用した会議・遠隔サポートも可能とされています（8名収容）。
+          </p>
+        </div>
+        <div class="card">
+          <div class="pill">PUBLIC SPACE</div>
+          <h3>勉強会・セミナー・ワークショップの場</h3>
+          <p>
+            デジタル人材育成のイベント等を開催するスペース（30名程度収容）。
+          </p>
+        </div>
+        <div class="card" style="grid-column: span 12;">
+          <div class="pill">デモ展示ブース</div>
+          <h3>最先端技術を“デモ”で紹介</h3>
+          <p>
+            AIや5Gなど、最先端のデジタル技術をデモ展示で紹介、とされています。
+            「説明より体験」で理解が進みやすいのが非エンジニア的に助かるところ。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ブランチ -->
+  <section id="branch">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>ブランチ・サテライト</h2>
+        <p>県内での“相談の届きやすさ”を意識した作り。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <h3>宇部ブランチ／防府サテライトが案内されています</h3>
+          <p>
+            公式のアクセスページでは、サテライト機能を有する施設として
+            「宇部ブランチ」「防府サテライト」が紹介されています。
+            （ブランチ利用は“直接電話で問い合わせ”の注意書きあり）
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>FAQ（非エンジニアが気になるところ）</h2>
+        <p>「行っていいのかな？」の不安を先に潰す。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <details>
+            <summary>Q. エンジニアじゃなくても行っていい？</summary>
+            <p>
+              むしろ「どんな技術があるか分からない」「相談相手がいない」人向けに案内されています。
+              まずは施設見学で、デモ展示を体感しつつスタッフと意見交換する流れが紹介されています。
+            </p>
+          </details>
+        </div>
+
+        <div class="card" style="grid-column: span 12;">
+          <details>
+            <summary>Q. 予約は必要？ ふらっと行ける？</summary>
+            <p>
+              公式に「事前予約が必要」と明記されています。見学・相談もイベント参加も、基本は予約前提です。
+            </p>
+          </details>
+        </div>
+
+        <div class="card" style="grid-column: span 12;">
+          <details>
+            <summary>Q. 相談したい内容が曖昧でも大丈夫？</summary>
+            <p>
+              「デジタルを活用したいが、どうすればよいのかわからない」といった相談から支援する旨が記載されています。
+              “やりたいこと”が言語化できていない人ほど、見学→相談の順がやりやすいです。
+            </p>
+          </details>
+        </div>
+
+        <div class="card" style="grid-column: span 12;">
+          <details>
+            <summary>Q. どこを見れば最新イベントが分かる？</summary>
+            <p>
+              公式サイトのイベント一覧や、TECH PLAY上のコミュニティページで案内があります。
+              （申し込みには会員登録が必要とされています）
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 公式リンク -->
+  <section id="official">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>公式リンク（ここだけ押せばOK）</h2>
+        <p>詳細・最新情報は必ず公式で確認するのが安心。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <p style="margin:0 0 12px; color:var(--muted); line-height:1.75">
+            ※本ページは非公式の“分かりやすい案内”です。利用条件や最新の案内は公式サイトを確認してください。
+          </p>
+
+          <div class="small-links">
+            <a href="https://digitech-ymg.org/y-base/" target="_blank" rel="noopener">公式｜Y-BASE トップ</a>
+            <a href="https://digitech-ymg.org/y-base/about/" target="_blank" rel="noopener">公式｜Y-BASE とは</a>
+            <a href="https://digitech-ymg.org/y-base/access/" target="_blank" rel="noopener">公式｜アクセス（連絡先含む）</a>
+            <a href="https://digitech-ymg.org/y-base/apply/" target="_blank" rel="noopener">公式｜ご利用について（手順）</a>
+            <a href="https://digitech-ymg.org/y-base/our-projects/" target="_blank" rel="noopener">公式｜DXコンサル事例紹介</a>
+            <a href="https://techplay.jp/community/y-base/event" target="_blank" rel="noopener">TECH PLAY｜イベント一覧</a>
+            <a href="https://www.pref.yamaguchi.lg.jp/site/ybase-digitech/" target="_blank" rel="noopener">山口県｜Y-BASE/デジテック</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        このページは「非エンジニア目線の説明」を目的に作成したサンプルHTMLです。<br/>
+        公式情報の参照先：Y-BASE公式（Y-BASEとは／ご利用について／アクセス／事例紹介）・山口県HP・TECH PLAY 等。
+      </div>
+      <div style="margin-top:10px; opacity:.9">
+        © Sample Page / Not Official.（最終更新：2026-01-16）
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // モバイル用メニュー開閉
+    const btn = document.getElementById('menuBtn');
+    const links = document.getElementById('navLinks');
+    btn?.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    // メニュークリックで閉じる（モバイル）
+    links?.addEventListener('click', (e) => {
+      if (window.innerWidth <= 880 && e.target.tagName === 'A') {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
