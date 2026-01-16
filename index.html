@@ -8,14 +8,14 @@
   <title>非エンジニア向け｜やまぐちDX推進拠点 Y-BASE かんたんガイド</title>
   <style>
     :root{
-      --bg:#0b1020;
-      --card:#0f1733;
-      --muted:#a9b2d1;
-      --text:#eef1ff;
-      --accent:#7c5cff;
-      --accent2:#3dd6c4;
-      --border:rgba(255,255,255,.10);
-      --shadow:0 14px 40px rgba(0,0,0,.35);
+      --bg:#f6f3ee;
+      --card:#ffffff;
+      --muted:#4d5563;
+      --text:#17212b;
+      --accent:#1f6feb;
+      --accent2:#f08c2e;
+      --border:rgba(17,24,39,.12);
+      --shadow:0 14px 32px rgba(17,24,39,.12);
       --radius:18px;
       --max:1100px;
     }
@@ -26,16 +26,16 @@
       font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Arial, sans-serif;
       color:var(--text);
       background:
-        radial-gradient(1100px 420px at 12% 10%, rgba(124,92,255,.22), transparent 60%),
-        radial-gradient(1000px 420px at 85% 18%, rgba(61,214,196,.18), transparent 60%),
-        linear-gradient(180deg, #070a14 0%, var(--bg) 60%, #070a14 100%);
+        radial-gradient(1100px 420px at 12% 10%, rgba(31,111,235,.12), transparent 60%),
+        radial-gradient(1000px 420px at 85% 18%, rgba(240,140,46,.12), transparent 60%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--bg) 55%, #f0ece6 100%);
     }
     a{color:inherit}
     .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
     .nav{
       position:sticky; top:0; z-index:50;
       backdrop-filter: blur(10px);
-      background: rgba(7,10,20,.55);
+      background: rgba(255,255,255,.85);
       border-bottom:1px solid var(--border);
     }
     .nav-inner{
@@ -65,11 +65,11 @@
       border-radius:12px;
       transition: .15s ease;
     }
-    .links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .links a:hover{color:var(--text); background: rgba(15,23,51,.06)}
     .menu-btn{
       display:none;
       border:1px solid var(--border);
-      background: rgba(255,255,255,.06);
+      background: rgba(15,23,51,.06);
       color:var(--text);
       border-radius:12px;
       padding:10px 12px;
@@ -85,7 +85,7 @@
       align-items:stretch;
     }
     .hero-card{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
       border:1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -96,8 +96,8 @@
     .hero-card:before{
       content:"";
       position:absolute; inset:-2px;
-      background: radial-gradient(600px 240px at 20% 10%, rgba(124,92,255,.18), transparent 55%),
-                  radial-gradient(560px 240px at 85% 35%, rgba(61,214,196,.14), transparent 55%);
+      background: radial-gradient(600px 240px at 20% 10%, rgba(31,111,235,.10), transparent 55%),
+                  radial-gradient(560px 240px at 85% 35%, rgba(240,140,46,.10), transparent 55%);
       pointer-events:none;
     }
     .hero-card > *{position:relative}
@@ -106,7 +106,7 @@
       padding:8px 12px;
       border-radius:999px;
       border:1px solid var(--border);
-      background: rgba(255,255,255,.05);
+      background: rgba(15,23,51,.04);
       color:var(--muted);
       font-size:13px;
     }
@@ -134,19 +134,19 @@
       padding:11px 14px;
       border-radius:14px;
       border:1px solid var(--border);
-      background: rgba(255,255,255,.06);
+      background: rgba(15,23,51,.04);
       color:var(--text);
       transition:.15s ease;
       min-width: 160px;
     }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn:hover{transform: translateY(-1px); background: rgba(15,23,51,.07)}
     .btn.primary{
-      border-color: rgba(124,92,255,.45);
-      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+      border-color: rgba(31,111,235,.35);
+      background: linear-gradient(135deg, rgba(31,111,235,.95), rgba(31,111,235,.65));
     }
-    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.62))}
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(31,111,235,1), rgba(31,111,235,.75))}
     .side-card{
-      background: rgba(15,23,51,.75);
+      background: rgba(255,255,255,.85);
       border:1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -168,8 +168,8 @@
       display:flex; gap:10px; align-items:flex-start;
       padding:10px 10px;
       border-radius:14px;
-      background: rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.06);
+      background: rgba(15,23,51,.04);
+      border:1px solid rgba(15,23,51,.08);
     }
     .dot{
       flex:0 0 10px;
@@ -201,7 +201,7 @@
     }
     .card{
       grid-column: span 6;
-      background: rgba(15,23,51,.75);
+      background: rgba(255,255,255,.85);
       border:1px solid var(--border);
       border-radius: var(--radius);
       padding:18px;
@@ -215,9 +215,9 @@
       align-items:center;
       gap:8px;
       font-size:12px;
-      color: rgba(238,241,255,.85);
-      background: rgba(124,92,255,.18);
-      border:1px solid rgba(124,92,255,.22);
+      color: rgba(31,111,235,.95);
+      background: rgba(31,111,235,.10);
+      border:1px solid rgba(31,111,235,.18);
       padding:6px 10px;
       border-radius:999px;
       margin-bottom:10px;
@@ -231,15 +231,15 @@
       padding:14px;
       border-radius: var(--radius);
       border:1px solid var(--border);
-      background: rgba(255,255,255,.04);
+      background: rgba(15,23,51,.04);
     }
     .num{
       width:32px; height:32px; border-radius:12px;
       display:grid; place-items:center;
       font-weight:700;
-      background: rgba(61,214,196,.14);
-      border:1px solid rgba(61,214,196,.22);
-      color: rgba(238,241,255,.95);
+      background: rgba(240,140,46,.16);
+      border:1px solid rgba(240,140,46,.32);
+      color: rgba(23,33,43,.95);
       flex:0 0 32px;
     }
     .step b{display:block; margin-bottom:2px}
@@ -249,7 +249,7 @@
       gap:14px;
     }
     details{
-      background: rgba(255,255,255,.04);
+      background: rgba(15,23,51,.04);
       border:1px solid var(--border);
       border-radius: var(--radius);
       padding:14px;
@@ -277,16 +277,16 @@
       text-decoration:none;
       padding:6px 10px;
       border-radius:12px;
-      border:1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.03);
+      border:1px solid rgba(15,23,51,.10);
+      background: rgba(15,23,51,.04);
     }
-    .small-links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .small-links a:hover{color:var(--text); background: rgba(15,23,51,.07)}
     .callout{
       padding:16px;
       border-radius: var(--radius);
-      border:1px solid rgba(124,92,255,.22);
-      background: rgba(124,92,255,.10);
-      color: rgba(238,241,255,.92);
+      border:1px solid rgba(31,111,235,.22);
+      background: rgba(31,111,235,.08);
+      color: rgba(23,33,43,.92);
       line-height:1.7;
       font-size:14px;
     }
